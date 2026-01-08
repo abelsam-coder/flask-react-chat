@@ -18,6 +18,7 @@ def verify_otp():
                     register = User(username=user_infp.username,password=user_infp.password,email=user_infp.email,date=date)
                     db.session.add(register)
                     db.session.commit()
+                    session["username"] = username
                     return jsonify({
                         'server':{
                             'message':'Registered successfully'
